@@ -1,0 +1,90 @@
+---
+title: "Inventra"
+summary: "An inventory and stockist-profitability app I designed and built for my own jewelry brand. It tracks what stock cost to land, where it sits on each retail shelf, and whether each shelf is actually making money. Try the live demo."
+org: "Hush Jewels"
+role: "Designer and sole developer · product, data model, full-stack build"
+start: "2026-08"
+tags: [code, ops, data]
+tools: [Next.js, React, TypeScript, PostgreSQL, Tailwind CSS, Vitest, Vercel]
+links:
+  live: "https://inventra-demo-alpha.vercel.app"
+kind: study
+featured: true
+order: 1.5
+outcomes:
+  - metric: "Automated tests"
+    value: "425"
+    basis: "Count of passing tests (38 test files) from running the project's own test suite on 2026-12-30."
+  - metric: "Commits"
+    value: "114"
+    basis: "Output of git rev-list --count on the main branch on 2026-12-30, first commit 2026-08-14."
+  - metric: "Database migrations"
+    value: "20"
+    basis: "Number of numbered SQL migration files in the repository, each one a real schema change made while the app was in use."
+  - metric: "Effect on the business"
+    value: "Qualitative"
+    basis: "I use it to run stock and sales for the brand's retail stockists. I haven't measured time saved or errors avoided, so I won't quote a figure."
+---
+
+## The short version
+
+Hush Jewels sells through its own shop and through retail stockists, where the
+pieces sit on someone else's shelf. That makes it surprisingly hard to answer
+simple questions: what did this stock really cost me, how many are left on each
+shelf, and after the shelf fee and commission, did that store make me money
+this month?
+
+Inventra is the tool I built to answer those questions in one place.
+Everything on the live demo is made-up sample data. The real app runs my real
+business.
+
+<Callout kind="constraint">
+A stock record that can be quietly edited is not a record. Inventra only ever
+adds entries. A mistake is fixed with an offsetting entry that shows up in the
+history, never by rewriting the past.
+</Callout>
+
+## What it does
+
+- **Landed cost.** Shipping, duties and brokerage are spread across the lines of
+  a purchase order by value, converted to Canadian dollars at the exchange rate
+  of the day the stock arrived, and then frozen. Cost per piece never drifts
+  when the exchange rate moves later.
+- **Weighted-average cost.** Each sale takes a snapshot of the product's cost at
+  that moment, so profit for a past sale stays true.
+- **Stockist profitability.** Stockists can be paid by monthly fee, by
+  commission, or by both. Each stockist has a monthly view of revenue, refunds,
+  cost of goods, fees and net, plus a break-even estimate.
+- **Batches on the shelf.** For each product on each shelf, the app works out
+  which delivery the remaining units came from, derived from the ledger rather
+  than stored a second time.
+- **Counts that correct, not overwrite.** A stock count is committed as
+  offsetting ledger entries. Missing units move to a damaged/lost location, so
+  the cost of the shortfall stays visible.
+- **Sales import.** A stockist's monthly CSV is previewed before anything is
+  written. Rows with an order reference that already exists are detected and
+  skipped, and the rest are written in one transaction, so a bad row stops the
+  whole file instead of half-loading it.
+
+## Built to be tested
+
+The money rules (landed cost, average cost, pricing, break-even, batch
+derivation) are pure functions with their own unit tests, and the services that
+touch the database are tested against a real in-memory Postgres. Tests run the
+actual migrations, so the schema and the code can't quietly disagree.
+
+## The demo
+
+The live demo is a separate deployment of the same code with one switch turned
+on. In demo mode it ignores any real database address and always runs on a
+throwaway in-memory database that loads made-up jewelry data on startup, so
+there is no way for it to touch real business data. It resets itself
+periodically, so click around freely.
+
+## Why it's here
+
+Hush Jewels taught me that an operation is only as trustworthy as its records.
+Inventra is that lesson built as software: costs that stay frozen, history that
+only grows, and totals that can be checked against an outside source. It is the
+same habit I'd bring to health records, where an unexplained edit is not a
+shortcut but a risk.
