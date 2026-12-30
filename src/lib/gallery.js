@@ -32,11 +32,11 @@ export const HEART =
 // her real grid mixes product shots with type cards.
 export const textTiles = [
   { kind: 'quote', theme: 'gold', big: 'I still have the original Hush Jewels order spreadsheet from 2020, and I check it more than I probably need to.', small: 'A confession' },
-  { kind: 'stat', theme: 'ink', value: '2020', label: 'Founder since', note: 'Hush Jewels' },
+  { kind: 'stat', theme: 'cream', value: '2020', label: 'Founder since', note: 'Hush Jewels' },
   { kind: 'quote', theme: 'cream', big: 'A nurse changes one shift. A well-built system changes every shift after it.', small: 'A working theory' },
   { kind: 'stat', theme: 'gold', value: 'Vogue', label: 'Featured in', note: 'British Vogue · Jewelry Designer Profile' },
-  { kind: 'quote', theme: 'ink', big: 'Most weeks it was Excel, Instagram insights, and a lot of squinting at conversion numbers before a campaign went out.', small: 'What running Hush Jewels actually looked like' },
-  { kind: 'stat', theme: 'cream', value: "'27", label: 'UVic', note: 'B.Sc. Health Information Science + CS' },
+  { kind: 'quote', theme: 'cream', big: 'Most weeks it was Excel, Instagram insights, and a lot of squinting at conversion numbers before a campaign went out.', small: 'What running Hush Jewels actually looked like' },
+  { kind: 'stat', theme: 'cream', value: "'28", label: 'UVic', note: 'B.Sc. Health Information Science' },
 ];
 
 // Story highlights. Icons (not initials) so nothing reads as a stray letter.

@@ -9,6 +9,7 @@ const first = (s) => s.split('. ')[0].replace(/\.$/, '') + '.';
 const coverFor = {
   'black-wings': '/photos/black-wings-cover.svg',
   'brew-and-the-city': '/photos/brew-and-the-city-cover.svg',
+  'care-my-way': '/photos/care-my-way-cover.svg',
   'frozen-guessing-game': '/photos/frozen-guessing-game-cover.svg',
   'glucose-monitoring': '/photos/glucose-monitoring-cover.svg',
   'healoderm-influencer-marketing': '/photos/healoderm-cover.svg',
@@ -37,6 +38,7 @@ const order = [
   P[7],
   PH[4],
   P[8],
+  P[11],
 ];
 const heart = HEART;
 ---
@@ -75,7 +77,7 @@ const heart = HEART;
           );
           return e.data.kind === 'link'
             ? <a class="tile tile-project" href={e.data.links.github} target="_blank" rel="noopener" data-id={e.id} data-tags={tags}>{body}</a>
-            : <div class="tile tile-project" data-slug={e.id} data-id={e.id} data-tags={tags} role="button" tabindex="0">{body}</div>;
+            : <a class="tile tile-project" href={`/work/${e.id}/`} data-id={e.id} data-tags={tags}>{body}</a>;
         }
         if (it && it.t === 'photo') {
           const p = it.p;

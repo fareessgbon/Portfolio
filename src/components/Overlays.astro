@@ -18,18 +18,8 @@ const links = [
 <div id="burst-layer" aria-hidden="true"></div>
 <div class="toast" id="app-toast" role="status" aria-live="polite"></div>
 
-<dialog class="post-modal-dialog" id="post-modal">
-  <div class="post-modal">
-    <div class="pm-visual" id="pm-visual"></div>
-    <div class="pm-scroll" id="pm-scroll"></div>
-  </div>
-</dialog>
-<button class="modal-close" id="pm-close" aria-label="Close" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-<button class="modal-nav prev" id="pm-prev" aria-label="Previous" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-<button class="modal-nav next" id="pm-next" aria-label="Next" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-
 <dialog class="lightbox-dialog" id="lightbox">
-  <div class="lightbox"><img id="lb-img" src="" alt="" /><div class="lb-cap" id="lb-cap"></div></div>
+  <div class="lightbox"><img id="lb-img" alt="" /><div class="lb-cap" id="lb-cap"></div></div>
 </dialog>
 
 <dialog class="palette" id="palette">
@@ -174,50 +164,6 @@ const links = [
     });
     lb?.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
 
-    /* post modal (project case studies, opened over the feed) */
-    const pm = document.getElementById('post-modal') as HTMLDialogElement;
-    const pmVisual = document.getElementById('pm-visual')!;
-    const pmScroll = document.getElementById('pm-scroll')!;
-    const closeBtn = document.getElementById('pm-close')!;
-    const prevBtn = document.getElementById('pm-prev')!;
-    const nextBtn = document.getElementById('pm-next')!;
-    const projects = Array.from(document.querySelectorAll<HTMLElement>('[data-slug]')).map((el) => el.dataset.slug!);
-    const uniqueProjects = [...new Set(projects)];
-    let cur = -1;
-
-    async function loadPost(slug: string, push = true) {
-      const href = `/work/${slug}/`;
-      try {
-        const res = await fetch(href);
-        const html = await res.text();
-        const doc = new DOMParser().parseFromString(html, 'text/html');
-        const art = doc.getElementById('study-article');
-        const vis = doc.getElementById('study-visual');
-        if (!art) { location.href = href; return; }
-        pmScroll.innerHTML = art.innerHTML;
-        pmVisual.innerHTML = vis ? vis.innerHTML : '';
-        pmScroll.scrollTop = 0;
-        cur = uniqueProjects.indexOf(slug);
-        [closeBtn, prevBtn, nextBtn].forEach((b) => (b.hidden = false));
-        prevBtn.hidden = cur <= 0;
-        nextBtn.hidden = cur >= uniqueProjects.length - 1;
-        openDialog(pm);
-        if (push) history.pushState({ post: slug }, '', href);
-      } catch { location.href = href; }
-    }
-    function closePost() { if (pm.open) pm.close(); [closeBtn, prevBtn, nextBtn].forEach((b) => (b.hidden = true)); }
-    document.querySelectorAll<HTMLElement>('.tile-project[data-slug]').forEach((t) => {
-      t.addEventListener('click', (e) => {
-        if ((e.target as HTMLElement).closest('.heart')) return;
-        e.preventDefault(); loadPost(t.dataset.slug!);
-      });
-    });
-    closeBtn.addEventListener('click', () => { closePost(); history.pushState({}, '', '/'); });
-    prevBtn.addEventListener('click', () => cur > 0 && loadPost(uniqueProjects[cur - 1]));
-    nextBtn.addEventListener('click', () => cur < uniqueProjects.length - 1 && loadPost(uniqueProjects[cur + 1]));
-    pm.addEventListener('click', (e) => { if (e.target === pm) { closePost(); history.pushState({}, '', '/'); } });
-    pm.addEventListener('close', () => [closeBtn, prevBtn, nextBtn].forEach((b) => (b.hidden = true)));
-
     /* stories */
     document.querySelectorAll<HTMLElement>('[data-story]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -272,14 +218,11 @@ const links = [
       const t = e.target as HTMLElement;
       const typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
       if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) { e.preventDefault(); openPal(); }
-      if (e.key === 'ArrowLeft' && pm.open && !prevBtn.hidden) (prevBtn as HTMLButtonElement).click();
-      if (e.key === 'ArrowRight' && pm.open && !nextBtn.hidden) (nextBtn as HTMLButtonElement).click();
     };
 
-    /* intercept in-dialog nav links */
+    /* close dialogs when navigating from inside one */
     document.querySelectorAll('[data-nav]').forEach((a) => a.addEventListener('click', () => { document.querySelectorAll('dialog[open]').forEach((d) => (d as HTMLDialogElement).close()); }));
 
-    addEventListener('popstate', (e) => { const s = (e.state && (e.state as any).post); if (s) loadPost(s, false); else closePost(); });
   }
 
   let storyTimer: any;

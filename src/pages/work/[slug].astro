@@ -17,7 +17,7 @@ const art = artFor(entry);
 const d = entry.data;
 const dates = d.end ? `${d.start} → ${d.end}` : `${d.start} → now`;
 const links = Object.entries(d.links) as [string, string][];
-const fullBleed = entry.id === 'healoderm-influencer-marketing' || entry.id === 'brew-and-the-city' || entry.id === 'glucose-monitoring';
+const fullBleed = entry.id === 'healoderm-influencer-marketing' || entry.id === 'brew-and-the-city' || entry.id === 'glucose-monitoring' || entry.id === 'overflow-pop-up-campaign';
 const themeFor: Record<string, string> = {
   'hush-jewels': 'theme-hush',
   'kerecis-clinical-courier': 'theme-kerecis',
@@ -33,7 +33,7 @@ const proseClass = [fullBleed ? '' : 'prose', theme].filter(Boolean).join(' ');
 <Base title={`${d.title} · Fareess`} description={d.summary}>
   <div class="wrap page">
     <article id="study-article" style={fullBleed ? "margin-top: 1.6rem" : "margin-top: 1.6rem"}>
-      <span class="mono eyebrow">Case study {String(i + 1).padStart(2, '0')} · seed {art.seed}</span>
+      <span class="mono eyebrow">Case study {String(i + 1).padStart(2, '0')}</span>
       {!fullBleed && (
         <>
           <h1 class="big">{d.title}</h1>

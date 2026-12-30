@@ -1,12 +1,13 @@
 ---
 title: "Brew and the City"
-summary: "A café discovery and loyalty app built end to end: a taste-matching quiz that scores cafés against a person instead of a category, a City Card stamp program partner cafés can actually run, and a self-audited security pass before a single pilot user touches it."
+summary: "A café discovery and loyalty app built end to end and live at brewandthecity.com: a quiz that matches cafés to a person's taste, accounts with a City Card stamp program, and the admin tools behind it, for Calgary and Toronto."
 org: "Independent, personal project"
 role: "Full-stack developer"
 start: "2026-08"
 tags: [code, ops]
-tools: [Next.js, TypeScript, Supabase, Postgres, Tailwind CSS, Mapbox, Vitest]
+tools: [Next.js, TypeScript, Supabase, Postgres, Tailwind CSS, Vercel, Resend, Vitest]
 links:
+  live: "https://brewandthecity.com"
   github: "https://github.com/fareessgbon/the-brew-and-the-city"
 kind: study
 featured: true
@@ -23,7 +24,7 @@ order: 11
           <span style="border:1px solid rgba(107,107,99,0.3); border-radius:999px; padding:5px 10px">Café discovery</span>
           <span style="border:1px solid rgba(107,107,99,0.3); border-radius:999px; padding:5px 10px">Loyalty program</span>
           <span style="border:1px solid rgba(107,107,99,0.3); border-radius:999px; padding:5px 10px">Solo full-stack build</span>
-          <span style="color:#a8503f">2 items gate a real pilot</span>
+          <span style="color:#a8503f">Live · pre-launch</span>
         </div>
 
         <div style="font-family:var(--mono); font-size:11px; letter-spacing:0.2em; text-transform:uppercase; color:#3a2c24; margin:26px 0 0">Brew &amp; the City</div>
@@ -35,10 +36,10 @@ order: 11
 
         <p style="font-size:17px; line-height:1.6; color:#1a1a17; max-width:46ch; margin:20px 0 0; text-wrap:pretty">
           A café discovery app that scores every room against a 7-dimension taste
-          profile, what you're there for, and how far you're willing to walk in a
-          Calgary winter, instead of a single star rating. Underneath it, a City
-          Card loyalty program that partner cafés run themselves, from their own
-          portal — receipts in, stamps out.
+          profile and what you're there for, instead of a single star rating.
+          Underneath it, a City Card loyalty program: receipts in, stamps out.
+          The pre-launch site is live for Calgary and Toronto, collecting a
+          waitlist and café leads.
         </p>
 
         <div style="display:flex; flex-wrap:wrap; gap:40px; margin:40px 0 0; padding-top:24px; border-top:1px dashed rgba(107,107,99,0.35)">
@@ -48,11 +49,11 @@ order: 11
           </div>
           <div>
             <div style="font-family:var(--mono); font-size:9px; letter-spacing:0.16em; text-transform:uppercase; color:#6b6b63">Surface</div>
-            <div style="font-family:'Fraunces Variable',Georgia,serif; font-size:18px; margin-top:6px; color:#3a2c24">Web app, café portal, admin</div>
+            <div style="font-family:'Fraunces Variable',Georgia,serif; font-size:18px; margin-top:6px; color:#3a2c24">Web app, accounts, admin</div>
           </div>
           <div>
             <div style="font-family:var(--mono); font-size:9px; letter-spacing:0.16em; text-transform:uppercase; color:#6b6b63">Stage</div>
-            <div style="font-family:'Fraunces Variable',Georgia,serif; font-size:18px; margin-top:6px; color:#3a2c24">Security-audited, pre-pilot</div>
+            <div style="font-family:'Fraunces Variable',Georgia,serif; font-size:18px; margin-top:6px; color:#3a2c24">Live, pre-launch</div>
           </div>
         </div>
       </div>
@@ -91,10 +92,10 @@ order: 11
 
               <div style="font-family:var(--mono); font-size:8.5px; line-height:2; color:#6b6b63">
                 <div style="display:flex; justify-content:space-between"><span>RECEIPT</span><span>APPROVED</span></div>
-                <div style="display:flex; justify-content:space-between"><span>STAMP</span><span>CAFÉ-ISSUED</span></div>
+                <div style="display:flex; justify-content:space-between"><span>STAMP</span><span>ADMIN-REVIEWED</span></div>
                 <div style="display:flex; justify-content:space-between; color:#3a2c24"><span>REWARD</span><span>REDEEM IN PERSON</span></div>
               </div>
-              <div style="margin-top:14px; text-align:center; font-family:var(--mono); font-size:8px; letter-spacing:0.1em; color:#6b6b63">CAP: 3 RECEIPTS / MEMBER / DAY</div>
+              <div style="margin-top:14px; text-align:center; font-family:var(--mono); font-size:8px; letter-spacing:0.1em; color:#6b6b63">MAX 2 STAMPS / CAFÉ</div>
 
               <div style="position:absolute; left:0; right:0; bottom:0; height:9px; background-image:repeating-linear-gradient(90deg, #c6d8e6 0 8px, #ebe4d5 8px 16px)"></div>
             </div>
@@ -215,13 +216,13 @@ order: 11
         <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#6b6b63">02 — The product</div>
         <div style="min-width:0">
           <h2 style="font-family:'Fraunces Variable',Georgia,serif; font-weight:600; font-size:clamp(24px,3vw,34px); line-height:1.15; margin:0; max-width:26ch; text-wrap:pretty; color:#3a2c24">
-            One quiz, four screens that actually use it.
+            One quiz, and the screens that actually use it.
           </h2>
           <p style="font-size:15.5px; line-height:1.65; color:#1a1a17; max-width:56ch; margin:16px 0 0">
-            Take the quiz once. It feeds a matched "Today" feed, the context
-            picker on every café's own page, and the café's own portal for
-            reviewing receipts — four screens off one taste vector, not four
-            separate flows bolted together.
+            Nine quick questions, no sign-up, and the top three cafés for you.
+            Sign in by email and the same taste vector drives a daily pick, a
+            taste editor and a saved list. Receipts land in an admin queue for
+            review.
           </p>
         </div>
       </div>
@@ -233,11 +234,11 @@ order: 11
             <span style="width:7px; height:7px; border-radius:999px; background:#d99a90"></span>
             <span style="width:7px; height:7px; border-radius:999px; background:#c2a25a"></span>
             <span style="width:7px; height:7px; border-radius:999px; background:#7a9a5b"></span>
-            <span style="font-family:var(--mono); font-size:8px; color:#6b6b63; margin-left:4px">quiz.tsx</span>
+            <span style="font-family:var(--mono); font-size:8px; color:#6b6b63; margin-left:4px">HeroQuiz.tsx</span>
           </div>
           <div style="padding:16px 14px 18px">
             <div style="height:4px; border-radius:99px; background:rgba(107,107,99,0.16)"><div style="width:60%; height:100%; border-radius:99px; background:#3a2c24"></div></div>
-            <div style="font-family:var(--mono); font-size:7.5px; color:#6b6b63; margin-top:8px; letter-spacing:0.08em">QUESTION 4 OF 7 · ENERGY</div>
+            <div style="font-family:var(--mono); font-size:7.5px; color:#6b6b63; margin-top:8px; letter-spacing:0.08em">QUESTION 4 OF 9 · ENERGY</div>
             <div style="margin-top:14px; border:1.5px solid rgba(107,107,99,0.22); border-radius:7px; padding:10px 12px; font-family:'Fraunces Variable',Georgia,serif; font-size:12px; color:#3a2c24">Quiet spaces</div>
             <div style="margin-top:8px; border:1.5px solid #3a2c24; border-radius:7px; padding:10px 12px; font-family:'Fraunces Variable',Georgia,serif; font-size:12px; background:rgba(107,107,99,0.1); color:#3a2c24">Lively, social rooms</div>
           </div>
@@ -248,7 +249,7 @@ order: 11
             <span style="width:7px; height:7px; border-radius:999px; background:#d99a90"></span>
             <span style="width:7px; height:7px; border-radius:999px; background:#c2a25a"></span>
             <span style="width:7px; height:7px; border-radius:999px; background:#7a9a5b"></span>
-            <span style="font-family:var(--mono); font-size:8px; color:#6b6b63; margin-left:4px">today.tsx</span>
+            <span style="font-family:var(--mono); font-size:8px; color:#6b6b63; margin-left:4px">TodayPickCard.tsx</span>
           </div>
           <div style="padding:16px 14px 18px">
             <div style="display:flex; align-items:center; gap:10px">
@@ -269,7 +270,7 @@ order: 11
             <span style="width:7px; height:7px; border-radius:999px; background:#d99a90"></span>
             <span style="width:7px; height:7px; border-radius:999px; background:#c2a25a"></span>
             <span style="width:7px; height:7px; border-radius:999px; background:#7a9a5b"></span>
-            <span style="font-family:var(--mono); font-size:8px; color:#6b6b63; margin-left:4px">cafes/[slug].tsx</span>
+            <span style="font-family:var(--mono); font-size:8px; color:#6b6b63; margin-left:4px">TasteEditor.tsx</span>
           </div>
           <div style="padding:16px 14px 18px">
             <div style="display:flex; gap:6px; flex-wrap:wrap">
@@ -294,7 +295,7 @@ order: 11
             <span style="width:7px; height:7px; border-radius:999px; background:#d99a90"></span>
             <span style="width:7px; height:7px; border-radius:999px; background:#c2a25a"></span>
             <span style="width:7px; height:7px; border-radius:999px; background:#7a9a5b"></span>
-            <span style="font-family:var(--mono); font-size:8px; color:#6b6b63; margin-left:4px">portal/[slug].tsx</span>
+            <span style="font-family:var(--mono); font-size:8px; color:#6b6b63; margin-left:4px">admin/visits</span>
           </div>
           <div style="padding:16px 14px 18px">
             <div style="font-family:var(--mono); font-size:7px; letter-spacing:0.1em; text-transform:uppercase; color:#6b6b63">Receipt review</div>
@@ -313,7 +314,7 @@ order: 11
         </div>
 
       </div>
-      <p style="font-size:12px; color:#6b6b63; margin-top:8px; font-family:var(--mono); letter-spacing:0.02em">Reconstructed layouts, not literal screenshots — the app has no marketing screenshots yet.</p>
+      <p style="font-size:12px; color:#6b6b63; margin-top:8px; font-family:var(--mono); letter-spacing:0.02em">Reconstructed layouts with sample data, not literal screenshots.</p>
     </section>
 
     <section style="border-top:1px dashed rgba(107,107,99,0.32); padding:52px 0 60px">
@@ -380,7 +381,7 @@ order: 11
             <path d="M2 26 C 24 26, 40 6, 68 4" fill="none" stroke="#9dbbd0" stroke-width="1.4" stroke-dasharray="1 4" stroke-linecap="round"/>
             <path d="M60 2 L69 4 L62 10" fill="none" stroke="#9dbbd0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <div style="font-family:'Fraunces Variable',Georgia,serif; font-style:italic; font-size:13px; color:#6b8fa8; line-height:1.35; margin-top:2px">0.4 km, decayed harder — it's winter</div>
+          <div style="font-family:'Fraunces Variable',Georgia,serif; font-style:italic; font-size:13px; color:#6b8fa8; line-height:1.35; margin-top:2px">distance, weighted harder in winter</div>
         </div>
 
         <div style="position:absolute; left:6px; bottom:-8px; width:180px; z-index:1">
@@ -394,10 +395,10 @@ order: 11
       </div>
 
       <div style="margin-top:96px; padding:16px 18px; border:1px dashed rgba(107,107,99,0.3); border-radius:12px; font-family:var(--mono); font-size:9.5px; line-height:1.9; letter-spacing:0.03em; color:#6b6b63; max-width:640px; margin-left:auto; margin-right:auto">
-        A missing input drops out of the blend entirely, renormalized — a café
-        with no known coordinates isn't scored as 0m or ∞ away, proximity just
-        isn't part of its score yet. A test in score.test.ts pins the no-partner-field
-        guarantee down so it can't regress silently.
+        The blend is 45% taste, 25% context, 30% proximity. A missing input drops
+        out and the rest are renormalized: distance is built into the engine but
+        not scored on the live site yet. A test in score.test.ts pins the
+        no-partner-field guarantee down so it can't regress silently.
       </div>
     </section>
 
@@ -415,22 +416,22 @@ order: 11
         <div style="background:#ebe4d5; border-radius:12px; padding:24px 20px 22px">
           <div style="font-family:var(--mono); font-size:26px; line-height:1; color:#3a2c24">01</div>
           <div style="font-family:'Fraunces Variable',Georgia,serif; font-size:19px; margin-top:10px; color:#3a2c24">Save &amp; visit</div>
-          <p style="font-size:13px; line-height:1.6; color:#1a1a17; margin:8px 0 0">A matched café from Today or Discover, saved and visited in person.</p>
+          <p style="font-size:13px; line-height:1.6; color:#1a1a17; margin:8px 0 0">A matched café from Discover, saved and visited in person.</p>
         </div>
         <div style="background:#ebe4d5; border-radius:12px; padding:24px 20px 22px">
           <div style="font-family:var(--mono); font-size:26px; line-height:1; color:#3a2c24">02</div>
           <div style="font-family:'Fraunces Variable',Georgia,serif; font-size:19px; margin-top:10px; color:#3a2c24">Upload a receipt</div>
-          <p style="font-size:13px; line-height:1.6; color:#1a1a17; margin:8px 0 0">Capped at 3 uploads a day per member — a receipt, not a claim, is the unit of trust.</p>
+          <p style="font-size:13px; line-height:1.6; color:#1a1a17; margin:8px 0 0">Capped at 10 uploads a day, and the same photo can't be used twice. A receipt, not a claim, is the unit of trust.</p>
         </div>
         <div style="background:#ebe4d5; border-radius:12px; padding:24px 20px 22px">
           <div style="font-family:var(--mono); font-size:26px; line-height:1; color:#3a2c24">03</div>
-          <div style="font-family:'Fraunces Variable',Georgia,serif; font-size:19px; margin-top:10px; color:#3a2c24">Café approves</div>
-          <p style="font-size:13px; line-height:1.6; color:#1a1a17; margin:8px 0 0">Reviewed from the café's own portal, not the consumer-facing admin tools.</p>
+          <div style="font-family:'Fraunces Variable',Georgia,serif; font-size:19px; margin-top:10px; color:#3a2c24">Admin approves</div>
+          <p style="font-size:13px; line-height:1.6; color:#1a1a17; margin:8px 0 0">Members can submit a receipt but never approve it. Only the admin queue can.</p>
         </div>
         <div style="background:#ebe4d5; border-radius:12px; padding:24px 20px 22px">
           <div style="font-family:var(--mono); font-size:26px; line-height:1; color:#3a2c24">04</div>
           <div style="font-family:'Fraunces Variable',Georgia,serif; font-size:19px; margin-top:10px; color:#3a2c24">Stamp, then reward</div>
-          <p style="font-size:13px; line-height:1.6; color:#1a1a17; margin:8px 0 0">Five stamps unlock a reward, activated and redeemed in person.</p>
+          <p style="font-size:13px; line-height:1.6; color:#1a1a17; margin:8px 0 0">Five stamps unlock a reward, with at most two from any one café, so the card rewards exploring.</p>
         </div>
       </div>
 
@@ -459,14 +460,13 @@ order: 11
         <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.16em; text-transform:uppercase; color:#6b6b63">05 — Security</div>
         <div style="min-width:0">
           <h2 style="font-family:'Fraunces Variable',Georgia,serif; font-weight:600; font-size:clamp(24px,3vw,34px); line-height:1.15; margin:0; max-width:26ch; text-wrap:pretty; color:#3a2c24">
-            Two passes through my own code before a pilot user touches it.
+            Audit the code, then test the live site.
           </h2>
           <p style="font-size:15.5px; line-height:1.65; color:#1a1a17; max-width:56ch; margin:16px 0 0">
-            Pass one covered auth, database, application, and infrastructure
-            broadly. Pass two went back through the row-level security policies
-            and the analytics write path line by line and caught three issues
-            pass one missed, one of them critical. I'm keeping the findings
-            table, not polishing it out.
+            Code review covered access rules, public write endpoints and
+            dependencies. An end-to-end pass on production then submitted every
+            form and walked the signed-in flows, and it still turned up broken
+            exports. I'm keeping the findings table, not polishing it out.
           </p>
         </div>
       </div>
@@ -479,14 +479,15 @@ order: 11
             <div style="font-family:var(--mono); font-size:9px; letter-spacing:0.14em; text-transform:uppercase; color:#c6d8e6">Findings, as recorded</div>
             <div style="margin:14px 0; border-top:1px dashed rgba(244,239,228,0.22)"></div>
             <div style="display:grid; grid-template-columns:1fr auto; gap:9px 14px; font-size:12.5px; color:#f4efe4">
-              <span>Stamps mintable, skipping receipts</span><span style="font-family:var(--mono); font-size:10px; color:#e8c4c0; text-transform:uppercase">Critical · written, not applied</span>
-              <span>Café portal, unauth lockout</span><span style="font-family:var(--mono); font-size:10px; color:#a8c090; text-transform:uppercase">Fixed</span>
-              <span>Forgeable partner metrics</span><span style="font-family:var(--mono); font-size:10px; color:#a8c090; text-transform:uppercase">Fixed</span>
-              <span>Portal PIN, no rate limit</span><span style="font-family:var(--mono); font-size:10px; color:#a8c090; text-transform:uppercase">Fixed</span>
-              <span>Analytics endpoint, unthrottled</span><span style="font-family:var(--mono); font-size:10px; color:#a8c090; text-transform:uppercase">Fixed</span>
+              <span>Stamps mintable, skipping receipts</span><span style="font-family:var(--mono); font-size:10px; color:#a8c090; text-transform:uppercase">Fixed</span>
+              <span>Rate limits reset between servers</span><span style="font-family:var(--mono); font-size:10px; color:#a8c090; text-transform:uppercase">Fixed</span>
+              <span>Export button that always failed</span><span style="font-family:var(--mono); font-size:10px; color:#a8c090; text-transform:uppercase">Fixed</span>
+              <span>Export silently dropping a column</span><span style="font-family:var(--mono); font-size:10px; color:#a8c090; text-transform:uppercase">Fixed</span>
+              <span>Form input run as a spreadsheet formula</span><span style="font-family:var(--mono); font-size:10px; color:#a8c090; text-transform:uppercase">Fixed</span>
+              <span>Vulnerable dependencies</span><span style="font-family:var(--mono); font-size:10px; color:#a8c090; text-transform:uppercase">Fixed</span>
               <span>Free-tier backups, unverified</span><span style="font-family:var(--mono); font-size:10px; color:#c6d8e6; text-transform:uppercase">Open · operational</span>
             </div>
-            <div style="margin:16px 0 0; border-top:1px dashed rgba(244,239,228,0.22); padding-top:12px; font-family:var(--mono); font-size:9px; letter-spacing:0.06em; color:#cabfae">10 of 12 findings closed in code · 2 remain operational, not technical</div>
+            <div style="margin:16px 0 0; border-top:1px dashed rgba(244,239,228,0.22); padding-top:12px; font-family:var(--mono); font-size:9px; letter-spacing:0.06em; color:#cabfae">6 fixed and deployed · 1 open, operational</div>
           </div>
         </div>
       </div>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Care My Way">
+  <rect width="600" height="400" fill="#F7F6F1"/>
+  <circle cx="276" cy="150" r="62" fill="#184A44"/>
+  <circle cx="338" cy="174" r="44" fill="#E5A28A"/>
+  <text x="300" y="290" text-anchor="middle" font-family="Georgia, serif" font-size="52" fill="#184A44">Care My Way</text>
+  <text x="300" y="328" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#8F5A45">Find care you trust</text>
+</svg>

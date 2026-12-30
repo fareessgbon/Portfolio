@@ -1,0 +1,73 @@
+---
+title: "Care My Way"
+summary: "A care marketplace prototype connecting Albertans on Self-Managed Care, and families paying privately, with verified independent caregivers in Calgary. Designed to be read by someone in the middle of a crisis."
+org: "Independent project"
+role: "Product designer and developer"
+start: "2026-08"
+tags: [design, health, code]
+tools: [Next.js, TypeScript, Supabase, Vitest]
+links:
+  live: "https://care-my-way-eta.vercel.app"
+kind: study
+featured: true
+order: 2.5
+---
+
+## The problem
+
+Arranging home care often starts on a bad day. A family has to work out what
+level of care they need, who is allowed to provide it, and whether that person
+has been checked, all while tired and worried. Care My Way is my attempt to
+make that information plain.
+
+<Callout kind="constraint">
+This is a working prototype, not a launched service. No real families or
+caregivers use it yet, the profile on the home page is a labelled example, and
+it does not process payments.
+</Callout>
+
+<div class="project-gallery">
+  <figure class="project-shot project-shot--wide">
+    <img src="/photos/care-my-way/home.png" alt="Care My Way home page with the headline Find care you trust, beside an example caregiver profile listing four verified credentials" loading="lazy" decoding="async" />
+    <figcaption>The home page shows what gets checked, and says the profile is an example</figcaption>
+  </figure>
+</div>
+
+## Designing for low cognitive load
+
+- **One section per screen.** The assessment takes about ten minutes, has no
+  timer, needs no account, and saves to the device so it can be put down and
+  picked up again.
+- **A paper route.** It can be printed and filled in at the kitchen table, or
+  swapped for a phone call.
+- **Plain limits.** Before the first question, the page says this is a matching
+  profile, not a diagnosis or a care plan.
+
+<div class="project-gallery">
+  <figure class="project-shot project-shot--wide">
+    <img src="/photos/care-my-way/assessment.png" alt="Assessment start screen explaining the ten minute, one section per screen format, with a note that it is not a diagnosis, and printable and phone alternatives" loading="lazy" decoding="async" />
+    <figcaption>The assessment's first screen</figcaption>
+  </figure>
+</div>
+
+## Trust as a rule in the code
+
+A caregiver can only be shown to a family if their application is approved,
+their required credentials are verified, and none has lapsed. That rule once
+lived in four places that disagreed, so a caregiver with a lapsed police check
+could vanish from match results and still be reachable by direct link. It now
+lives in one function that every client-facing path calls.
+
+<div class="project-gallery">
+  <figure class="project-shot project-shot--wide">
+    <img src="/photos/care-my-way/trust.png" alt="Trust and safety page stating every caregiver is verified before they are visible, with three caregiver tiers" loading="lazy" decoding="async" />
+    <figcaption>Three caregiver tiers: Companion, Health Care Aide, Licensed Practical Nurse</figcaption>
+  </figure>
+</div>
+
+## What is still open
+
+The next steps are testing with families and caregivers, settling the payment
+model before any money moves, and setting up a production database. Until then
+this is a set of design decisions with reasons behind them, not a validated
+result.

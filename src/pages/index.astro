@@ -9,6 +9,7 @@ const first = (s) => s.split('. ')[0].replace(/\.$/, '') + '.';
 const coverFor = {
   'black-wings': '/photos/black-wings-cover.svg',
   'brew-and-the-city': '/photos/brew-and-the-city-cover.svg',
+  'care-my-way': '/photos/care-my-way-cover.svg',
   'frozen-guessing-game': '/photos/frozen-guessing-game-cover.svg',
   'glucose-monitoring': '/photos/glucose-monitoring-cover.svg',
   'healoderm-influencer-marketing': '/photos/healoderm-cover.svg',
@@ -50,6 +51,7 @@ const order = [
   TX[5],
   P[6],
   P[7],
+  P[11],
 ];
 for (const it of order) if (it) feed.push(it);
 ---
@@ -89,7 +91,7 @@ for (const it of order) if (it) feed.push(it);
             <span class="id-badge"><svg viewBox="0 0 24 24" fill="none" aria-label="Verified"><circle cx="12" cy="12" r="10" fill="var(--gold)"/><path d="M8 12.5l2.5 2.5 5-5.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
           <div class="id-name">Fareess</div>
-          <div class="id-handle mono">Founder, Hush Jewels · UVic '27</div>
+          <div class="id-handle mono">Founder, Hush Jewels · UVic '28</div>
           <div class="id-stats">
             <span><b>7</b><small>projects</small></span>
             <span><b>2020</b><small>founder</small></span>
@@ -145,7 +147,7 @@ for (const it of order) if (it) feed.push(it);
           return e.data.kind === 'link' ? (
             <a class="tile tile-project" href={e.data.links.github} target="_blank" rel="noopener" data-id={e.id} data-tags={tags}>{inner}</a>
           ) : (
-            <div class="tile tile-project" data-slug={e.id} data-id={e.id} data-tags={tags} role="button" tabindex="0">{inner}</div>
+            <a class="tile tile-project" href={`/work/${e.id}/`} data-id={e.id} data-tags={tags}>{inner}</a>
           );
         }
         if (it.t === 'photo') {
@@ -180,8 +182,8 @@ for (const it of order) if (it) feed.push(it);
 
     <footer class="foot">
       <span class="links">
-        <a href="https://github.com/fareess">GitHub</a>
-        <a href="https://www.linkedin.com/">LinkedIn</a>
+        <a href="https://github.com/fareessgbon">GitHub</a>
+        <a href="https://linkedin.com/in/fareess">LinkedIn</a>
         <a href="/colophon/">Colophon</a>
       </span>
     </footer>
